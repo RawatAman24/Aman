@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="hi">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -88,7 +87,6 @@
     const OL = '#31204a';
     let W, H, S, GY, t = 0, last = performance.now();
     let stars = [], bld = [], kids = [], P = [], RK = [], SM = [], FL = [], rip = [], nextAuto = 8, finale = false;
-
     const KC = [
       { body: '#ff5a4d', dark: '#d0392e', rocket: '#ff3b3b' },
       { body: '#41a8ff', dark: '#2b7fd1', rocket: '#3bd1ff' },
@@ -97,7 +95,6 @@
       { body: '#ff7fa8', dark: '#e0537a', rocket: '#b86cff' },
       { body: '#b97cff', dark: '#9450e0', rocket: '#ffc61a' }
     ];
-
     function resize() {
       const d = 1; W = 1080; H = 1920;
       cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
@@ -116,7 +113,6 @@
       });
     }
     addEventListener('resize', resize); resize();
-
     /* Sound */
     let ac, recAudioDest = null;
     function audio() { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)() } catch (e) { } } if (ac && ac.state === 'suspended') ac.resume() }
@@ -144,7 +140,6 @@
       snd('burst');
     }
     function rocket(x, ty, delay = 0) { RK.push({ x, y: GY - S * .22, ty, delay, color: KC[Math.floor(R() * KC.length)].rocket, go: false }) }
-
     /* Kid drawing */
     function limb(x, y, a, b, l1, l2, w, c) {
       const x1 = x + Math.sin(a) * l1, y1 = y + Math.cos(a) * l1, a2 = a + b, x2 = x1 + Math.sin(a2) * l2, y2 = y1 + Math.cos(a2) * l2;
@@ -349,7 +344,6 @@
       g.beginPath(); g.moveTo(0, .35); g.bezierCurveTo(-.55, -.1, -.32, -.55, 0, -.25);
       g.bezierCurveTo(.32, -.55, .55, -.1, 0, .35); g.fill(); g.restore(); g.globalAlpha = 1;
     }
-
     function branding() {
       g.save();
       g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -434,7 +428,6 @@
     const stopBtn = document.getElementById('stopRec');
     const downloadBtn = document.getElementById('downloadRec');
     const recStatus = document.getElementById('recStatus');
-
     startBtn.addEventListener('click', () => {
       if (!('MediaRecorder' in window) || !cv.captureStream) {
         recStatus.textContent = 'Recording not supported';
@@ -449,7 +442,6 @@
       P = []; RK = []; SM = []; FL = []; rip = [];
       kids.forEach((k, i) => { k.pl = false; k.st = 1.2 + i * .22; });
       document.getElementById('hint').style.opacity = '1';
-
       const types = [
         'video/mp4;codecs=h264',
         'video/mp4',
@@ -491,7 +483,6 @@
       stopBtn.disabled = false;
       recStatus.textContent = 'Recording…';
     });
-
     stopBtn.addEventListener('click', () => {
       if (mediaRecorder && mediaRecorder.state !== 'inactive') {
         mediaRecorder.stop();
@@ -500,7 +491,6 @@
         recStatus.textContent = 'Preparing video…';
       }
     });
-
     downloadBtn.addEventListener('click', () => {
       if (!recordedBlob) return;
       const url = URL.createObjectURL(recordedBlob);
@@ -514,5 +504,4 @@
     });
   </script>
 </body>
-
 </html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PG Management System</title>
+    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="sidebar">
+    <h2><i class="fa-solid fa-building"></i> PG Manager</h2>
+    <a href="#" class="active" onclick="showPage('dashboard',this)">
+        <i class="fa-solid fa-chart-line"></i> Dashboard
+    </a>
+    <a href="#" onclick="showPage('tenants',this)">
+        <i class="fa-solid fa-users"></i> Tenants
+    </a>
+    <a href="#" onclick="showPage('rooms',this)">
+        <i class="fa-solid fa-bed"></i> Rooms
+    </a>
+    <a href="#" onclick="showPage('payments',this)">
+        <i class="fa-solid fa-wallet"></i> Payments
+    </a>
+    <a href="#" onclick="showPage('complaints',this)">
+        <i class="fa-solid fa-comment-dots"></i> Complaints
+    </a>
+</div>
+<main class="main">
+    <header>
+        <div>
+            <h2>PG Management Dashboard</h2>
+            <p>Welcome back, Admin!</p>
+        </div>
+        <div class="admin">
+            <i class="fa-solid fa-circle-user"></i> Admin
+        </div>
+    </header>
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page">
+        <h2>Overview</h2>
+        <div class="stats">
+            <div class="stat-card">
+                <i class="fa-solid fa-users"></i>
+                <h3>Total Tenants</h3>
+                <h1 id="totalTenants">3</h1>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-door-open"></i>
+                <h3>Total Rooms</h3>
+                <h1 id="totalRooms">4</h1>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-bed"></i>
+                <h3>Available Beds</h3>
+                <h1 id="availableBeds">5</h1>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+                <h3>Monthly Revenue</h3>
+                <h1 id="revenue">₹24,000</h1>
+            </div>
+        </div>
+        <div class="panel">
+            <h2>Recent Tenants</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Room</th>
+                        <th>Rent</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="recentTenants"></tbody>
+            </table>
+        </div>
+    </section>
+    <!-- TENANTS -->
+    <section id="tenants" class="page hidden">
+        <div class="section-heading">
+            <h2>Tenant Management</h2>
+            <button onclick="openModal('tenantModal')">
+                + Add Tenant
+            </button>
+        </div>
+        <input class="search" id="tenantSearch"
+          placeholder="Search tenant..." oninput="renderTenants()">
+        <div class="panel">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Room</th>
+                        <th>Monthly Rent</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tenantList"></tbody>
+            </table>
+        </div>
+    </section>
+    <!-- ROOMS -->
+    <section id="rooms" class="page hidden">
+        <div class="section-heading">
+            <h2>Room Management</h2>
+            <button onclick="openModal('roomModal')">+ Add Room</button>
+        </div>
+        <div class="room-grid" id="roomList"></div>
+    </section>
+    <!-- PAYMENTS -->
+    <section id="payments" class="page hidden">
+        <h2>Payment Management</h2>
+        <div class="panel">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tenant</th>
+                        <th>Room</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="paymentList"></tbody>
+            </table>
+        </div>
+    </section>
+    <!-- COMPLAINTS -->
+    <section id="complaints" class="page hidden">
+        <div class="section-heading">
+            <h2>Tenant Complaints</h2>
+            <button onclick="openModal('complaintModal')">
+                + Add Complaint
+            </button>
+        </div>
+        <div class="panel">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tenant</th>
+                        <th>Complaint</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="complaintList"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<!-- ADD TENANT MODAL -->
+<div class="modal" id="tenantModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('tenantModal')">&times;</span>
+        <h2>Add New Tenant</h2>
+        <form id="tenantForm">
+            <input id="tName" placeholder="Tenant Name" required>
+            <input id="tPhone" placeholder="Phone Number" required>
+            <select id="tRoom" required></select>
+            <input id="tRent" type="number" placeholder="Monthly Rent" required>
+            <button type="submit">Add Tenant</button>
+        </form>
+    </div>
+</div>
+<!-- ADD ROOM MODAL -->
+<div class="modal" id="roomModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('roomModal')">&times;</span>
+        <h2>Add New Room</h2>
+        <form id="roomForm">
+            <input id="rNumber" placeholder="Room Number" required>
+            <input id="rCapacity" type="number"
+              min="1" placeholder="Room Capacity" required>
+            <button type="submit">Add Room</button>
+        </form>
+    </div>
+</div>
+<!-- ADD COMPLAINT MODAL -->
+<div class="modal" id="complaintModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('complaintModal')">&times;</span>
+        <h2>Add Complaint</h2>
+        <form id="complaintForm">
+            <select id="cTenant" required></select>
+            <textarea id="cMessage" placeholder="Enter complaint"
+              required></textarea>
+            <button type="submit">Submit Complaint</button>
+        </form>
+    </div>
+</div>
+<script src="script1.js"></script>
+</body>
+</html>
